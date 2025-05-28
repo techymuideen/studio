@@ -23,7 +23,7 @@ const SideBar = () => {
                 {ctx.darkTheme ? "@TechyMuideen" : "Muideen Popoola"}
               </h2>
               <h3 className="text-sm font-medium text-gray-400">
-                Frontend Developer
+                Software Developer
               </h3>
             </div>
           </div>

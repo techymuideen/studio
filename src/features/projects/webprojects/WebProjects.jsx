@@ -9,9 +9,22 @@ import shortly from "../../../assets/Shortly.png";
 import studio from "../../../assets/Studio.png";
 import kasua from "../../../assets/kasua.png";
 import ireporter from "../../../assets/ireporter.png";
+import zee from "../../../assets/newnew.png";
+import skybudget from "../../../assets/skybudget.png";
+import fontassess from "../../../assets/font-assessment.png";
+import progressive from "../../../assets/progressive.png";
 import ProjectsFilter from "./ProjectsFilter";
 
 const webprojects = [
+  {
+    title: "Sky Budget",
+    description: "A web application for Sky Budget Logistics company",
+    status: "completed",
+    live: "https://skybudgetlogistics.com",
+    stack: [{ name: "javascript" }, { name: "react" }, { name: "tailwindcss" }],
+    img: skybudget,
+    disable: true,
+  },
   {
     title: "Kasua",
     description: "An ecommerce platform that connect sellers with buyers",
@@ -44,6 +57,26 @@ const webprojects = [
   },
 
   {
+    title: "Font Assessment",
+    description: "A simple web application for sixth alliance frontend role",
+    status: "completed",
+    img: fontassess,
+    github: "https://github.com/techymuideen/Font-assesment",
+    live: "https://font-assesment.vercel.app/",
+    stack: [{ name: "react" }, { name: "tailwindcss" }, { name: "typescript" }],
+  },
+
+  {
+    title: "Zee-Express",
+    description: "A simple website for Zee Express Logistics",
+    status: "completed",
+    live: "https://zee-exp.netlify.app/",
+    stack: [{ name: "javascript" }, { name: "react" }, { name: "tailwindcss" }],
+    img: zee,
+    disable: true,
+  },
+
+  {
     title: "DevLeague",
     description: "A simple website for the DevLeague Community",
     status: "completed",
@@ -73,6 +106,16 @@ const webprojects = [
     ],
     disable: true,
     isNotLive: true,
+  },
+
+  {
+    title: "Progressive Dashboard",
+    description: "A dashboard development task for frontend role",
+    status: "completed",
+    img: progressive,
+    github: "https://github.com/techymuideen/progressive-dashboard",
+    live: "https://progressive-dashboard.vercel.app",
+    stack: [{ name: "react" }, { name: "tailwindcss" }, { name: "typescript" }],
   },
 
   {
