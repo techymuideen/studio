@@ -22,7 +22,6 @@ const ProjectsFilter = ({ onSelect }) => {
 
   return (
     <div
-      data-aos="fade-up"
       className=" sticky top-[100px] hidden bg-[#fff] p-5 lg:flex lg:flex-col dark:bg-[#1E1E1E]"
     >
       <div className="flex items-center gap-2 text-xl font-medium text-[rgba(0,0,0,0.8)] dark:text-[#fff]">

@@ -9,7 +9,7 @@ const ModalB = (props) => {
     <Modal onClose={props.onClose}>
       <div className="pb-4">
         <div className="flex items-center gap-4 p-5 text-2xl font-medium text-[#000] dark:text-[#fff]">
-          <Svg name={props.icon ? props.icon : "help"} color="#E91E63" />
+          <Svg name={props.icon ? props.icon : "help"} className="text-pink" />
           <p>{props.title ? props.title : "What I'm up to lately"}</p>
           <div
             onClick={props.onClose}

@@ -12,10 +12,10 @@ const ClickerB = (props) => {
     <div className=" ml-6 border-l px-4 py-3   dark:border-[#fff2] ">
       <div className="-ml-9 flex cursor-pointer " onClick={showContentHandler}>
         <div className="flex w-[100%] items-center gap-1 dark:text-[#fff]">
-          <div className="rounded-full bg-[#E91E63] p-2">
+          <div className="rounded-full bg-pink p-2">
             <Svg name={props.icon} color="#fff" />
           </div>
-          <p className="ml-2 text-xl text-[#E91E63]  dark:text-[#fff]">
+          <p className="ml-2 text-xl text-pink  dark:text-[#fff]">
             {props.text}
           </p>
 

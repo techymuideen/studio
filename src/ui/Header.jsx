@@ -1,9 +1,15 @@
-import { useContext } from "react";
+import { useContext, useRef } from "react";
 import ThemeContext from "../../store/theme-context";
 import Svg from "./Svg";
+import usePublishHeight from "./usePublishHeight";
+import { PaletteIcon } from "./theme/AccentPicker";
 
 const Header = () => {
   const ctx = useContext(ThemeContext);
+  const bar = useRef(null);
+
+  // Publish the bar's real height as --header-h (see .min-h-page in index.css).
+  usePublishHeight(bar, "--header-h");
 
   const icons = [
     {
@@ -28,7 +34,10 @@ const Header = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-10 flex items-center bg-ash px-6 py-3 shadow-header dark:bg-black">
+    <header
+      ref={bar}
+      className="sticky top-0 z-10 flex items-center bg-ash px-6 py-3 shadow-header dark:bg-black"
+    >
       <div
         onClick={ctx.onToggle}
         className="cursor-pointer rounded-full bg-ash px-3 py-3 shadow-neum hover:shadow-deneum dark:bg-black dark:shadow-neum-dark dark:hover:bg-neum-bg-dark dark:hover:shadow-round-deneum-dark"
@@ -56,13 +65,23 @@ const Header = () => {
         })}
       </ul>
 
-      <div
-        className="ml-auto cursor-pointer lg:ml-5"
-        onClick={ctx.onChangeTheme}
+      <button
+        type="button"
+        data-palette-toggle
+        onClick={ctx.onTogglePalette}
+        aria-label="Change accent colour"
+        aria-expanded={ctx.paletteOpen}
+        title="Change accent colour"
+        className={`ml-auto flex items-center rounded-full bg-ash p-[10px] shadow-neum hover:shadow-deneum lg:ml-4 dark:bg-black dark:shadow-rounded-neum-dark dark:hover:bg-neum-bg-dark dark:hover:shadow-round-deneum-dark ${
+          ctx.paletteOpen ? "text-pink" : "text-[#707070] dark:text-white"
+        }`}
       >
+        <PaletteIcon />
+      </button>
+      <div className="ml-4 cursor-pointer" onClick={ctx.onChangeTheme}>
         <Svg
           name={`${ctx.darkTheme ? "toggle_on" : "toggle_off"}`}
-          color={ctx.darkTheme ? "#E91E63" : "#BDBDBD"}
+          className={ctx.darkTheme ? "text-pink" : "text-[#BDBDBD]"}
         />
         <Svg
           name={`${ctx.darkTheme ? "moonandstar" : "wb_sunny"}`}

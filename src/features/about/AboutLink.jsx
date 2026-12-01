@@ -268,7 +268,7 @@ const AboutLink = () => {
             <Modal onClose={hideModalAHander1}>
               <div className="pb-4">
                 <div className="flex items-center gap-4 p-5 text-2xl font-medium text-[#000] dark:text-[#fff]">
-                  <Svg name={contents[0].icon} color="#E91E63" />
+                  <Svg name={contents[0].icon} className="text-pink" />
                   <p>{contents[0].title}</p>
                   <div
                     onClick={hideModalAHander1}
@@ -334,7 +334,7 @@ const AboutLink = () => {
             <Modal onClose={hideModalAHander3}>
               <div className="pb-4">
                 <div className="flex items-center gap-4 p-5 text-2xl font-medium text-[#000] dark:text-[#fff]">
-                  <Svg name={contents[2].icon} color="#E91E63" />
+                  <Svg name={contents[2].icon} className="text-pink" />
                   <p>{contents[2].title}</p>
                   <div
                     onClick={hideModalAHander3}
@@ -379,7 +379,7 @@ const AboutLink = () => {
             <Modal onClose={hideModalAHander4}>
               <div className="pb-4">
                 <div className="flex items-center gap-4 p-5 text-2xl font-medium text-[#000] dark:text-[#fff]">
-                  <Svg name={contents[3].icon} color="#E91E63" />
+                  <Svg name={contents[3].icon} className="text-pink" />
                   <p>{contents[3].title}</p>
                   <div
                     onClick={hideModalAHander4}

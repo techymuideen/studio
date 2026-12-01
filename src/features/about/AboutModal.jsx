@@ -9,7 +9,7 @@ const AboutModal = (props) => {
       data-aos-duration="100"
       className="absolute right-4 top-4 z-10 rounded-2xl  bg-[#fff] md:w-[30vw] lg:w-[20vw] dark:bg-[#121212]"
     >
-      <div className="flex items-center gap-4 p-4 text-2xl font-medium text-[#E91E63] dark:text-[#fff]">
+      <div className="flex items-center gap-4 p-4 text-2xl font-medium text-pink dark:text-[#fff]">
         <h3>About me</h3>
         <div
           onClick={props.onClose}

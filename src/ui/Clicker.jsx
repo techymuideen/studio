@@ -16,7 +16,7 @@ const Clicker = (props) => {
         <div className="flex w-[100%] items-center gap-1 dark:text-[#fff]">
           <Svg
             name={props.icon}
-            color={showContent ? "#E91E63" : "currentcolor"}
+            className={showContent ? "text-pink" : ""}
           />
           <p className="ml-2 text-xl text-[#0007] dark:text-[#fff]">
             {props.text}
