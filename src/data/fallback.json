@@ -1,0 +1,147 @@
+{
+  "posts": [
+    {
+      "title": "Welcome to the Studio blog",
+      "slug": "welcome-to-the-studio-blog",
+      "excerpt": "Why this blog exists and what you can expect to find here.",
+      "tags": [
+        "personal",
+        "announcements"
+      ],
+      "published": true,
+      "publishedAt": "2026-11-29T09:00:00.000Z",
+      "content": "Hi, and welcome to the blog section of the Studio.\n\nFor a long time this page just said *\"check back later\"*. Not anymore. This is where I'll share notes on the things I build, the problems I run into along the way, and the occasional opinion piece (old debater habits die hard).\n\n## What to expect\n\n- **Build logs**: how a project came together, including the parts that didn't work the first time.\n- **Lessons learned**: short write-ups on React, Node, NestJS, databases and whatever else I'm digging into.\n- **Off-topic writing**: because I'm a part-time writer too.\n\nThanks for stopping by. If something here helps you, reach out on any of the socials in the header."
+    },
+    {
+      "title": "How the Studio's backend works",
+      "slug": "how-the-studios-backend-works",
+      "excerpt": "The Blog, Library and Music pages now load from a NestJS + MongoDB API. Here's the shape of it.",
+      "tags": [
+        "nestjs",
+        "mongodb",
+        "build-log"
+      ],
+      "published": true,
+      "publishedAt": "2026-11-29T10:00:00.000Z",
+      "content": "The Blog, Library and Music pages on this site are no longer hard-coded. They read from a small API I built with **NestJS** and **MongoDB**.\n\n## The pieces\n\n| Resource | Endpoint | What it holds |\n| --- | --- | --- |\n| Posts | `/api/posts` | The articles you're reading now, written in Markdown |\n| Books | `/api/books` | My reading list, grouped into shelves |\n| Tracks | `/api/tracks` | Music I code to, grouped by mood |\n\nEach resource is its own Nest module with a Mongoose schema, a service and a controller. Reads are public; anything that writes needs an admin key in the `x-api-key` header.\n\n## Why NestJS?\n\nModules, dependency injection and decorators keep each feature in its own box, so adding a new section later is mostly copy, rename and adjust.\n\n## What happens when the API is down?\n\nThe frontend ships with a copy of the starter content, so the pages still render if the server can't be reached."
+    }
+  ],
+  "books": [
+    {
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "isbn": "9780132350884",
+      "shelf": "read",
+      "rating": 4,
+      "note": "Changed how I name things and how small I keep my functions.",
+      "tags": [
+        "craft"
+      ]
+    },
+    {
+      "title": "The Pragmatic Programmer",
+      "author": "David Thomas & Andrew Hunt",
+      "isbn": "9780135957059",
+      "shelf": "reading",
+      "note": "A book to revisit every couple of years.",
+      "tags": [
+        "craft",
+        "career"
+      ]
+    },
+    {
+      "title": "Eloquent JavaScript",
+      "author": "Marijn Haverbeke",
+      "isbn": "9781593279509",
+      "shelf": "read",
+      "rating": 5,
+      "note": "The book that made closures and higher-order functions click.",
+      "link": "https://eloquentjavascript.net/",
+      "tags": [
+        "javascript"
+      ]
+    },
+    {
+      "title": "Don't Make Me Think",
+      "author": "Steve Krug",
+      "isbn": "9780321965516",
+      "shelf": "want-to-read",
+      "note": "On the list for better frontend instincts.",
+      "tags": [
+        "ux"
+      ]
+    },
+    {
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "isbn": "9781449373320",
+      "shelf": "want-to-read",
+      "note": "Next step for backend and database depth.",
+      "tags": [
+        "backend",
+        "databases"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "title": "RAP BENDER",
+      "artist": "Lil Frosh",
+      "mood": "Hype",
+      "note": "His 2026 freestyle over the “Not Like Us” beat.",
+      "coverImage": "https://i.ytimg.com/vi/vfxOr5xx-UM/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=vfxOr5xx-UM",
+      "spotifyUrl": "https://open.spotify.com/track/4H7D07YA1MegMZhwhTOUiv",
+      "favorite": true
+    },
+    {
+      "title": "Dangerous",
+      "artist": "Ayra Starr",
+      "mood": "Afrobeats",
+      "coverImage": "https://i.ytimg.com/vi/qYiKAV7SKjU/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=qYiKAV7SKjU"
+    },
+    {
+      "title": "Al-Jannah",
+      "artist": "Kizz Daniel",
+      "mood": "Afrobeats",
+      "coverImage": "https://i.ytimg.com/vi/AUYnd0HZhRo/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=AUYnd0HZhRo"
+    },
+    {
+      "title": "Titi",
+      "artist": "Kizz Daniel",
+      "mood": "Afrobeats",
+      "coverImage": "https://i.ytimg.com/vi/xkT8IP686K0/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=xkT8IP686K0"
+    },
+    {
+      "title": "Black Girl Magic",
+      "artist": "Kizz Daniel",
+      "mood": "Afrobeats",
+      "coverImage": "https://i.ytimg.com/vi/8U06dbAZgng/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=8U06dbAZgng"
+    },
+    {
+      "title": "iseoluwa",
+      "artist": "Fireboy DML",
+      "mood": "Afrobeats",
+      "coverImage": "https://i.ytimg.com/vi/hipywT_3LaI/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=hipywT_3LaI"
+    },
+    {
+      "title": "Ire",
+      "artist": "Adekunle Gold",
+      "mood": "Afrobeats",
+      "coverImage": "https://i.ytimg.com/vi/8Evp5muvaxE/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=8Evp5muvaxE"
+    },
+    {
+      "title": "bloodstream",
+      "artist": "Alyssa Grace",
+      "mood": "Chill",
+      "coverImage": "https://i.ytimg.com/vi/CLSuAhT71yU/mqdefault.jpg",
+      "youtubeUrl": "https://music.youtube.com/watch?v=CLSuAhT71yU"
+    }
+  ]
+}

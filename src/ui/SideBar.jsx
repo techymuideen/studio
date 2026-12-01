@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { Link } from "react-router-dom";
 import Navigation from "./Navigation";
 import ProfilePicture from "../assets/pop.png";
 import Svg from "./Svg";
+import { bookingLink } from "../data/contact";
 import ThemeContext from "../../store/theme-context";
 
 const SideBar = () => {
@@ -29,13 +29,18 @@ const SideBar = () => {
           </div>
           <Navigation ctx={ctx} />
         </div>
-        <Link
-          to="/library"
-          className="hover:bg-currentcolor flex items-center justify-center  gap-2 rounded-sm   bg-ash px-4 py-2 text-base font-medium uppercase text-gray-800 shadow-neum transition-all  duration-150 hover:bg-darkash  hover:shadow-deneum dark:bg-black dark:text-white dark:shadow-neum-dark-2 dark:hover:bg-neum-bg-dark  dark:hover:shadow-neum-dark-3"
+        <a
+          href={bookingLink || undefined}
+          target="_blank"
+          rel="noreferrer"
+          aria-disabled={!bookingLink}
+          className={`${
+            bookingLink ? "" : "pointer-events-none opacity-50 "
+          }hover:bg-currentcolor flex items-center justify-center  gap-2 rounded-sm   bg-ash px-4 py-2 text-base font-medium uppercase text-gray-800 shadow-neum transition-all  duration-150 hover:bg-darkash  hover:shadow-deneum dark:bg-black dark:text-white dark:shadow-neum-dark-2 dark:hover:bg-neum-bg-dark  dark:hover:shadow-neum-dark-3`}
         >
           <Svg name="event_available" color="currentcolor" />
           Book a meeting
-        </Link>
+        </a>
       </div>
     )
   );

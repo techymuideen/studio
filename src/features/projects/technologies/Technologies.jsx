@@ -4,16 +4,16 @@ import TechDirectory from "./TechDirectory";
 const Technologies = () => {
   return (
     <div>
-      <h2 className="mb-10 ml-10 text-3xl lg:text-5xl font-light text-light-black dark:text-[#fff]">
+      <h2 className="mb-10 ml-10 text-3xl font-light text-light-black lg:text-5xl dark:text-[#fff]">
         Technologies{" "}
-        <span className="text-2xl hidden lg:inline">(Stuff I work with and use)</span>
+        <span className="hidden text-2xl lg:inline">
+          (Stuff I work with and use)
+        </span>
       </h2>
       <div className="h-2">
         <Rainbow />
       </div>
-      <div data-aos="fade-right">
-        <TechDirectory />
-      </div>
+      <TechDirectory />
     </div>
   );
 };

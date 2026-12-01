@@ -2,6 +2,1304 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Accent colour, as "r g b". Changed at runtime by the colour picker
+   (src/ui/theme/accents.js). Tailwind's pink / lightpink / lightpink-dark read these. */
+:root {
+  --accent: 233 30 99;
+  --accent-light: 243 206 219;
+  --accent-dark: 58 21 34;
+  /* top bar and footer heights; Header and Footer keep these up to date */
+  --header-h: 74px;
+  --footer-h: 40px;
+  --player-h: 0px; /* the bottom music bar; MusicBar keeps it up to date */
+}
+
+/* Colours for the city illustration (src/ui/CityIllustration.jsx).
+   The city keeps the same neon night palette in light and dark mode;
+   only the ground and stars change with the page. */
+.city {
+  --city-ground: transparent;
+  --city-top0: #7b5cf0;
+  --city-left0: #4a2aa8;
+  --city-right0: #2e1a72;
+  --city-top1: #5d74f2;
+  --city-left1: #2f3fae;
+  --city-right1: #1d2878;
+  --city-top2: #a45ee0;
+  --city-left2: #6a2c9e;
+  --city-right2: #44196b;
+  --city-top3: #fff3c8;
+  --city-left3: #f7d27a;
+  --city-right3: #d9a648;
+  --city-shade: #12052e;
+  --city-edge: rgb(190 225 255 / 0.55);
+  --city-win-off: rgb(255 255 255 / 0.07);
+  --city-win1: #4fd8ff;
+  --city-win2: #8fb6ff;
+  --city-win3: rgb(var(--accent));
+  --city-beam: #8fdcff;
+  --city-lane: rgb(140 90 255 / 0.28);
+  --city-lane-side: rgb(110 60 220 / 0.55);
+  --city-parcel-top: #ffe2a8;
+  --city-parcel-left: #f0b45a;
+  --city-parcel-right: #c98a2e;
+}
+.dark .city {
+  --city-ground: #110d1a;
+}
+.city-far {
+  opacity: 0.8;
+}
+.dark .city-far {
+  opacity: 0.5;
+}
+.city-halo {
+  opacity: 0;
+}
+.dark .city-halo {
+  opacity: 1;
+}
+.city-star {
+  fill: #fff;
+  opacity: 0;
+}
+.dark .city-star {
+  opacity: 0.8;
+}
+.city-beam {
+  opacity: 0.8;
+  animation: city-beam 4s ease-in-out infinite;
+}
+.city-lane-glow {
+  stroke: rgb(var(--accent));
+  stroke-width: 2;
+  opacity: 0.6;
+}
+.city-lane-dash {
+  stroke: rgb(var(--accent));
+  stroke-width: 1.2;
+  stroke-dasharray: 8 8;
+  opacity: 0.45;
+  animation: city-dash 1.2s linear infinite;
+}
+.city-mover {
+  animation-name: city-move;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.city-twinkle {
+  animation: city-twinkle 3.5s ease-in-out infinite;
+}
+.dark .city-star.city-twinkle {
+  animation-name: city-star-twinkle;
+}
+@keyframes city-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes city-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes city-beam {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes city-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes city-move {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  4%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .city * {
+    animation: none !important;
+  }
+}
+
+/* Delivery drone (src/ui/FlyingDrone.jsx): hover over the city, dash across
+   the hero and duck under the sidebar at the bottom-left, hover, fly back.
+   One loop is 9s. */
+.drone-flight {
+  /* where it hovers ("home") and where it hides at the bottom-left ("stop").
+     On small screens the hero is stacked, so home is lower, over the city;
+     the stop is off the left edge (the sidebar is hidden there). */
+  --home-left: 58%;
+  --home-top: 38%;
+  --stop-left: -150px;
+  --stop-top: calc(100% - 64px);
+  left: var(--home-left);
+  top: var(--home-top);
+  animation: drone-flight 9s infinite;
+}
+@media (min-width: 640px) {
+  .drone-flight {
+    --home-left: 64%;
+    --home-top: 30%;
+  }
+}
+@media (min-width: 1024px) {
+  .drone-flight {
+    --home-left: 74%;
+    --home-top: 3%;
+  }
+}
+.drone-tilt {
+  transform-origin: 50% 40%;
+  animation: drone-tilt 9s infinite;
+}
+.drone-bob {
+  animation: drone-bob 2.2s ease-in-out infinite;
+}
+.drone-blade {
+  animation: drone-blade 0.11s linear infinite;
+}
+.drone-led {
+  animation: drone-led 1.1s steps(1, end) infinite;
+}
+.drone-led-alt {
+  animation-delay: 0.55s;
+}
+.drone-cargo {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: drone-sway 2.2s ease-in-out infinite;
+}
+@keyframes drone-flight {
+  0%,
+  30% {
+    left: var(--home-left);
+    top: var(--home-top);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  42%,
+  58% {
+    /* fully hidden under the sidebar (drone 104px + 16px gap + tilt room) */
+    left: var(--stop-left);
+    top: var(--stop-top);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  70%,
+  100% {
+    left: var(--home-left);
+    top: var(--home-top);
+  }
+}
+@keyframes drone-tilt {
+  0%,
+  30%,
+  48%,
+  58%,
+  76%,
+  100% {
+    transform: rotate(0deg);
+  }
+  33% {
+    transform: rotate(-15deg);
+  }
+  39% {
+    transform: rotate(-9deg);
+  }
+  43% {
+    transform: rotate(6deg);
+  }
+  61% {
+    transform: rotate(15deg);
+  }
+  67% {
+    transform: rotate(9deg);
+  }
+  71% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes drone-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes drone-blade {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes drone-led {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes drone-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drone-flight,
+  .drone-tilt,
+  .drone-bob,
+  .drone-blade,
+  .drone-cargo,
+  .drone-led {
+    animation: none !important;
+  }
+}
+
+/* Phone illustration (src/ui/PhoneIllustration.jsx). Same colours in light
+   and dark mode, like the city; only the ground glow changes. */
+.phone-halo {
+  opacity: 0.45;
+}
+.dark .phone-wire,
+.dark .phone-link {
+  stroke: #b9a6ff;
+}
+.dark .phone-halo {
+  opacity: 1;
+}
+.phone-float {
+  animation: phone-float 6s ease-in-out infinite;
+}
+.phone-link {
+  stroke: #8a70f0;
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+  animation: phone-link 0.9s linear infinite;
+}
+.phone-wire {
+  fill: none;
+  stroke: #6a4ae0;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.55;
+  animation: phone-link 1.4s linear infinite;
+}
+.phone-type {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: phone-type 7s ease-out infinite;
+}
+.phone-shine {
+  animation: phone-shine 3.6s ease-in-out infinite;
+}
+.phone-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: phone-ripple 2.4s ease-out infinite;
+}
+.phone-cta {
+  animation: phone-cta 2.4s ease-in-out infinite;
+}
+.phone-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: phone-pulse 1.8s ease-in-out infinite;
+}
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes phone-link {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@keyframes phone-type {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.7;
+  }
+  12%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes phone-shine {
+  0% {
+    transform: translateX(0);
+  }
+  55%,
+  100% {
+    transform: translateX(150px);
+  }
+}
+@keyframes phone-ripple {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes phone-cta {
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes phone-pulse {
+  0%,
+  30%,
+  100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.14);
+  }
+  20% {
+    transform: scale(1.04);
+  }
+}
+/* Assemble / disassemble. Piece N=0 (wireframe) leaves first and lands last,
+   N=8 (body text) leaves last and lands first. Each piece moves from its slot
+   (--home-x/--home-y back from where it's drawn) and turns by --spin. Loop 10s. */
+.phone-layer {
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.phone-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.phone-apart {
+  opacity: 0;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+}
+.phone-slot {
+  fill: rgb(255 255 255 / 0.03);
+  stroke: #8f7bff;
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2;
+}
+.phone-snap {
+  opacity: 0;
+  animation: phone-snap 10s ease-out infinite;
+}
+@keyframes phone-snap {
+  0%,
+  92% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-0 {
+  animation-name: phone-layer-0;
+}
+.phone-spin-0 {
+  animation-name: phone-spin-0;
+}
+.phone-apart-0 {
+  animation-name: phone-apart-0;
+}
+@keyframes phone-layer-0 {
+  0%,
+  8% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  26%,
+  76% {
+    transform: translate(0, 0);
+  }
+  90%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-0 {
+  0%,
+  8% {
+    transform: rotate(0deg);
+  }
+  26%,
+  76% {
+    transform: rotate(var(--spin));
+  }
+  90%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-0 {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  26%,
+  76% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-1 {
+  animation-name: phone-layer-1;
+}
+.phone-spin-1 {
+  animation-name: phone-spin-1;
+}
+.phone-apart-1 {
+  animation-name: phone-apart-1;
+}
+@keyframes phone-layer-1 {
+  0%,
+  10% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  28%,
+  74% {
+    transform: translate(0, 0);
+  }
+  88%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-1 {
+  0%,
+  10% {
+    transform: rotate(0deg);
+  }
+  28%,
+  74% {
+    transform: rotate(var(--spin));
+  }
+  88%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-1 {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  28%,
+  74% {
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-2 {
+  animation-name: phone-layer-2;
+}
+.phone-spin-2 {
+  animation-name: phone-spin-2;
+}
+.phone-apart-2 {
+  animation-name: phone-apart-2;
+}
+@keyframes phone-layer-2 {
+  0%,
+  12% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  30%,
+  72% {
+    transform: translate(0, 0);
+  }
+  86%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-2 {
+  0%,
+  12% {
+    transform: rotate(0deg);
+  }
+  30%,
+  72% {
+    transform: rotate(var(--spin));
+  }
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-2 {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  30%,
+  72% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-3 {
+  animation-name: phone-layer-3;
+}
+.phone-spin-3 {
+  animation-name: phone-spin-3;
+}
+.phone-apart-3 {
+  animation-name: phone-apart-3;
+}
+@keyframes phone-layer-3 {
+  0%,
+  14% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  32%,
+  70% {
+    transform: translate(0, 0);
+  }
+  84%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-3 {
+  0%,
+  14% {
+    transform: rotate(0deg);
+  }
+  32%,
+  70% {
+    transform: rotate(var(--spin));
+  }
+  84%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-3 {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  32%,
+  70% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-4 {
+  animation-name: phone-layer-4;
+}
+.phone-spin-4 {
+  animation-name: phone-spin-4;
+}
+.phone-apart-4 {
+  animation-name: phone-apart-4;
+}
+@keyframes phone-layer-4 {
+  0%,
+  16% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  34%,
+  68% {
+    transform: translate(0, 0);
+  }
+  82%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-4 {
+  0%,
+  16% {
+    transform: rotate(0deg);
+  }
+  34%,
+  68% {
+    transform: rotate(var(--spin));
+  }
+  82%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-4 {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  34%,
+  68% {
+    opacity: 1;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-5 {
+  animation-name: phone-layer-5;
+}
+.phone-spin-5 {
+  animation-name: phone-spin-5;
+}
+.phone-apart-5 {
+  animation-name: phone-apart-5;
+}
+@keyframes phone-layer-5 {
+  0%,
+  18% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  36%,
+  66% {
+    transform: translate(0, 0);
+  }
+  80%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-5 {
+  0%,
+  18% {
+    transform: rotate(0deg);
+  }
+  36%,
+  66% {
+    transform: rotate(var(--spin));
+  }
+  80%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-5 {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  36%,
+  66% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-6 {
+  animation-name: phone-layer-6;
+}
+.phone-spin-6 {
+  animation-name: phone-spin-6;
+}
+.phone-apart-6 {
+  animation-name: phone-apart-6;
+}
+@keyframes phone-layer-6 {
+  0%,
+  20% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  38%,
+  64% {
+    transform: translate(0, 0);
+  }
+  78%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-6 {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  38%,
+  64% {
+    transform: rotate(var(--spin));
+  }
+  78%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-6 {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  38%,
+  64% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-7 {
+  animation-name: phone-layer-7;
+}
+.phone-spin-7 {
+  animation-name: phone-spin-7;
+}
+.phone-apart-7 {
+  animation-name: phone-apart-7;
+}
+@keyframes phone-layer-7 {
+  0%,
+  22% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  40%,
+  62% {
+    transform: translate(0, 0);
+  }
+  76%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-7 {
+  0%,
+  22% {
+    transform: rotate(0deg);
+  }
+  40%,
+  62% {
+    transform: rotate(var(--spin));
+  }
+  76%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-7 {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  40%,
+  62% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+.phone-layer-8 {
+  animation-name: phone-layer-8;
+}
+.phone-spin-8 {
+  animation-name: phone-spin-8;
+}
+.phone-apart-8 {
+  animation-name: phone-apart-8;
+}
+@keyframes phone-layer-8 {
+  0%,
+  24% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+  42%,
+  60% {
+    transform: translate(0, 0);
+  }
+  74%,
+  100% {
+    transform: translate(var(--home-x), var(--home-y));
+  }
+}
+@keyframes phone-spin-8 {
+  0%,
+  24% {
+    transform: rotate(0deg);
+  }
+  42%,
+  60% {
+    transform: rotate(var(--spin));
+  }
+  74%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes phone-apart-8 {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  42%,
+  60% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Pieces that cross onto the hero card: only from lg up (below that the card
+   is above the art, so they stay near the phone). */
+.phone-reach {
+  --reach-x: 0px;
+  --reach-y: 0px;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (min-width: 1024px) {
+  .phone-reach {
+    --reach-x: var(--reach-x-lg);
+    --reach-y: var(--reach-y-lg);
+  }
+}
+.phone-reach-3 {
+  animation-name: phone-reach-3;
+}
+@keyframes phone-reach-3 {
+  0%,
+  14% {
+    transform: translate(0, 0);
+  }
+  32%,
+  70% {
+    transform: translate(var(--reach-x), var(--reach-y));
+  }
+  84%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.phone-reach-5 {
+  animation-name: phone-reach-5;
+}
+@keyframes phone-reach-5 {
+  0%,
+  18% {
+    transform: translate(0, 0);
+  }
+  36%,
+  66% {
+    transform: translate(var(--reach-x), var(--reach-y));
+  }
+  80%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.phone-reach-6 {
+  animation-name: phone-reach-6;
+}
+@keyframes phone-reach-6 {
+  0%,
+  20% {
+    transform: translate(0, 0);
+  }
+  38%,
+  64% {
+    transform: translate(var(--reach-x), var(--reach-y));
+  }
+  78%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone * {
+    animation: none !important;
+  }
+  .phone .phone-type {
+    stroke-dashoffset: 0;
+  }
+  .phone .phone-apart {
+    opacity: 1;
+  }
+}
+
+/* Library workspace (src/ui/LibraryIllustration.jsx). Same colours in light
+   and dark mode; only the floor and glow change. */
+.lib-halo {
+  opacity: 0.4;
+}
+.dark .lib-halo {
+  opacity: 1;
+}
+.lib-floor {
+  fill: #e6e1f7;
+}
+.dark .lib-floor {
+  fill: #140f2c;
+}
+.lib-floor-side {
+  fill: #b9b0e6;
+}
+.lib-floor-front {
+  fill: #cfc7f0;
+}
+.dark .lib-floor-side {
+  fill: #0a0720;
+}
+.dark .lib-floor-front {
+  fill: #0f0b26;
+}
+/* monitor cursor, laptop page, steam, chair, the book that lifts and opens */
+.ws-cursor {
+  animation: ws-cursor 1s steps(1, end) infinite;
+}
+.ws-scroll {
+  animation: ws-scroll 9s ease-in-out infinite alternate;
+}
+.ws-steam {
+  fill: none;
+  stroke: #c4b5ff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: ws-steam 2.8s ease-out infinite;
+}
+.dark .ws-steam {
+  stroke: #e9e4ff;
+}
+.ws-chair {
+  animation: ws-chair 7s ease-in-out infinite;
+}
+.ws-lift {
+  animation: ws-lift 10s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.ws-open {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ws-open 10s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+@keyframes ws-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ws-scroll {
+  0%,
+  15% {
+    transform: translateY(0);
+  }
+  85%,
+  100% {
+    transform: translateY(-26px);
+  }
+}
+@keyframes ws-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes ws-chair {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes ws-lift {
+  0%,
+  15% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  28% {
+    transform: translateY(-58px);
+    opacity: 1;
+  }
+  31%,
+  62% {
+    transform: translateY(-58px);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-58px);
+    opacity: 1;
+  }
+  78%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes ws-open {
+  0%,
+  27% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  33%,
+  60% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  65%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+.lib-floor-line {
+  stroke: #7b5cf0;
+  stroke-width: 0.8;
+  opacity: 0.18;
+}
+.lib-neon {
+  stroke: rgb(var(--accent));
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  animation: lib-neon 3s ease-in-out infinite;
+}
+.lib-rug {
+  animation: phone-link 2.4s linear infinite;
+}
+.lib-lamp {
+  animation: lib-lamp 4s ease-in-out infinite;
+}
+.lib-flip {
+  transform-origin: 0 0;
+  animation: lib-flip 1.8s ease-in-out infinite;
+}
+.lib-glyph {
+  fill: rgb(var(--accent));
+  opacity: 0;
+  animation: lib-glyph 2.2s ease-out infinite;
+}
+.lib-float {
+  animation: phone-float 6s ease-in-out infinite;
+}
+.lib-sway {
+  animation: lib-sway 4s ease-in-out infinite;
+}
+.lib-progress {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: lib-progress 6s ease-in-out infinite;
+}
+@keyframes lib-neon {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes lib-lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.85;
+  }
+  48% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes lib-flip {
+  0%,
+  15% {
+    transform: scaleX(1);
+  }
+  50%,
+  65% {
+    transform: scaleX(-1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes lib-glyph {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+@keyframes lib-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes lib-progress {
+  0% {
+    transform: scaleX(0.05);
+  }
+  70%,
+  88% {
+    transform: scaleX(0.72);
+  }
+  100% {
+    transform: scaleX(0.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib * {
+    animation: none !important;
+  }
+  .lib .lib-progress {
+    transform: scaleX(0.72);
+  }
+  .lib .phone-type {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Music page (src/features/music/Music.jsx): spinning vinyl / CDs, equalizer */
+.music-spin {
+  animation: music-spin 6s linear infinite;
+}
+.music-eq {
+  height: 30%;
+  animation: music-eq 0.9s ease-in-out infinite alternate;
+}
+@keyframes music-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes music-eq {
+  0% {
+    height: 25%;
+  }
+  50% {
+    height: 100%;
+  }
+  100% {
+    height: 45%;
+  }
+}
+/* the music bar's progress line: a thin full-width slider */
+.music-range.music-line {
+  height: 3px;
+  border-radius: 0;
+}
+.music-range.music-line::-webkit-slider-thumb {
+  width: 11px;
+  height: 11px;
+}
+/* seek and volume sliders */
+.music-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    rgb(var(--accent)) var(--fill, 0%),
+    rgb(127 127 127 / 0.3) var(--fill, 0%)
+  );
+  cursor: pointer;
+}
+.music-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(var(--accent));
+}
+.music-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(var(--accent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-spin,
+  .music-eq {
+    animation: none;
+  }
+}
+
 @layer components {
   .box {
     @apply rounded-3xl border-l border-t border-white bg-[#25252510] p-6 shadow-box dark:border-black dark:bg-[#00000010];
@@ -34,9 +1332,80 @@
   .space {
     @apply flex gap-4;
   }
+
+  /* Blog post body rendered from Markdown */
+  .prose-studio {
+    @apply text-[17px] leading-8 text-[rgba(0,0,0,.8)] dark:text-[rgba(255,255,255,.85)];
+  }
+  .prose-studio > * + * {
+    @apply mt-5;
+  }
+  .prose-studio h2 {
+    @apply mt-10 text-2xl font-normal text-light-black dark:text-[#fff];
+  }
+  .prose-studio h3 {
+    @apply mt-8 text-xl font-medium text-light-black dark:text-[#fff];
+  }
+  .prose-studio a {
+    @apply font-medium text-pink underline underline-offset-2;
+  }
+  .prose-studio ul {
+    @apply list-disc pl-6;
+  }
+  .prose-studio ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-studio li + li {
+    @apply mt-2;
+  }
+  .prose-studio blockquote {
+    @apply border-l-4 border-pink pl-4 italic text-[rgba(0,0,0,.6)] dark:text-[rgba(255,255,255,.7)];
+  }
+  .prose-studio :not(pre) > code {
+    @apply rounded bg-ash px-1.5 py-0.5 text-[15px] text-pink dark:bg-neum-bg-dark;
+  }
+  .prose-studio pre {
+    @apply overflow-x-auto rounded-md bg-[#1E1E1E] p-4 text-sm leading-6 text-[#efefef] dark:bg-black;
+  }
+  .prose-studio table {
+    @apply block w-full overflow-x-auto text-left text-[15px];
+  }
+  .prose-studio th {
+    @apply border-b-2 border-pink px-3 py-2 font-medium;
+  }
+  .prose-studio td {
+    @apply border-b border-darkash px-3 py-2 dark:border-neum-bg-dark;
+  }
+  .prose-studio img {
+    @apply rounded-md;
+  }
 }
 
 @layer utilities {
+  /* page height = the screen minus the top bar, the footer and the music bar,
+     so a short page shows all of them in exactly one screen (dvh follows mobile
+     browser bars). Pages whose first child has a top margin also need
+     flow-root, or that margin escapes and pushes the footer off screen. */
+  .min-h-page {
+    min-height: calc(
+      100vh - var(--header-h) - var(--footer-h) - var(--player-h)
+    );
+    min-height: calc(
+      100dvh - var(--header-h) - var(--footer-h) - var(--player-h)
+    );
+  }
+  .h-page {
+    height: calc(100vh - var(--header-h) - var(--footer-h) - var(--player-h));
+    height: calc(100dvh - var(--header-h) - var(--footer-h) - var(--player-h));
+  }
+  /* scrollable without a visible scrollbar (tab strips) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .clipy {
     clip-path: polygon(
       10px 0%,
@@ -59,7 +1428,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e91e63;
+  background: rgb(var(--accent));
   border-radius: 5px;
 }
 
@@ -109,5 +1478,92 @@ html {
   0%,
   50% {
     transform: translateY(-80px);
+  }
+}
+
+/* Tech Directory: the selected technology pops in from the top */
+@keyframes tech-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tech-pop {
+  transform-origin: center top;
+  animation: tech-pop 0.3s ease-out;
+}
+@keyframes mbp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.mbp-cursor {
+  animation: mbp-blink 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-pop,
+  .mbp-cursor {
+    animation: none;
+  }
+}
+
+/* Projects tabs, matching the reference site's router transition:
+   the old tab slides 50px left and fades (0.3s), then the new one
+   slides in from the left (0.5s). */
+@keyframes tab-going {
+  to {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+}
+@keyframes tab-coming {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+}
+.tab-going {
+  animation: tab-going 0.3s ease both;
+  pointer-events: none;
+}
+.tab-coming {
+  animation: tab-coming 0.5s ease both;
+}
+
+/* Project cards: the reference's scroll-x transition. */
+@keyframes scroll-x-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+}
+@keyframes scroll-x-leave {
+  to {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+}
+.scroll-x-enter {
+  animation: scroll-x-enter 0.3s cubic-bezier(0.25, 0.8, 0.5, 1) both;
+}
+.scroll-x-leave {
+  animation: scroll-x-leave 0.3s cubic-bezier(0.25, 0.8, 0.5, 1) both;
+}
+/* On a tab switch the reference's cards finish entering while the tab is
+   still hidden, so only the tab's own slide shows. */
+.tab-coming .scroll-x-enter {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-going,
+  .tab-coming,
+  .scroll-x-enter,
+  .scroll-x-leave {
+    animation: none;
   }
 }

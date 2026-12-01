@@ -1,12 +1,32 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import SideBar from "./SideBar";
 import ThemeContext from "../../store/theme-context";
-import Footer from "./Footer";
+import AccentPicker from "./theme/AccentPicker";
+import { MusicProvider, PageBottom } from "../features/music/MusicPlayer";
+import { applyAccent, saveAccent, savedAccent } from "./theme/accents";
+
+const THEME_KEY = "studio-theme";
 
 const AppLayout = () => {
-  const [dark, setDark] = useState(false);
+  // First-time visitors get the dark theme; after that, their own choice.
+  const [dark, setDark] = useState(
+    () => localStorage.getItem(THEME_KEY) !== "light",
+  );
+  useEffect(() => {
+    localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+  }, [dark]);
+  const [accent, setAccent] = useState(savedAccent);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    applyAccent(accent);
+    saveAccent(accent);
+  }, [accent]);
+
+  const togglePalette = useCallback(() => setPaletteOpen((open) => !open), []);
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
   const [toggleSideBar, setToggleSideBar] = useState(() => {
     // Check screen size during initialization
     return !window.matchMedia("(max-width: 1024px)").matches;
@@ -46,27 +66,37 @@ const AppLayout = () => {
         onChangeTheme: changeDarkHandler,
         toggleState: toggleSideBar,
         onToggle: toggleSideBarHandler,
+        accent,
+        onChangeAccent: setAccent,
+        paletteOpen,
+        onTogglePalette: togglePalette,
+        onClosePalette: closePalette,
       }}
     >
-      <div
-        className={`flex w-[100%]   ${dark ? "dark bg-black" : "bg-white"} `}
-        id="overlays"
-      >
-        <SideBar />
-        <div className="border-1 -z-0 min-h-[100vh] w-[100%] flex-1 ">
-          <Header />
-          <main className="min-h-[100vh] ">
-            {toggleSideBar && (
-              <div
-                onClick={toggleSideBarHandler}
-                className=" fixed left-0 top-0 z-10 h-[100vh] w-[100%] bg-[#0008] backdrop-blur-sm lg:hidden"
-              />
-            )}
-            <Outlet />
-          </main>
-          <Footer />
+      {/* one music player for the whole site, so songs keep playing across pages */}
+      <MusicProvider>
+        <div
+          className={`flex w-[100%]   ${dark ? "dark bg-black" : "bg-white"} `}
+          id="overlays"
+        >
+          <SideBar />
+          <AccentPicker />
+          <div className="border-1 -z-0 w-[100%] flex-1">
+            <Header />
+            <main className="min-h-page">
+              {toggleSideBar && (
+                <div
+                  onClick={toggleSideBarHandler}
+                  className=" fixed left-0 top-0 z-10 h-[100vh] w-[100%] bg-[#0008] backdrop-blur-sm lg:hidden"
+                />
+              )}
+              <Outlet />
+            </main>
+            {/* the music bar, or the footer once the bar is closed */}
+            <PageBottom />
+          </div>
         </div>
-      </div>
+      </MusicProvider>
     </ThemeContext.Provider>
   );
 };

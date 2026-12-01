@@ -31,7 +31,7 @@ const Studio = () => {
     <Fragment>
       {showModalA && <ModalA onClose={hideModalAHander} />}
 
-      <div className="h-[100%] w-[100%] bg-studio-light bg-cover px-4 md:px-8 lg:px-14 dark:bg-studio-dark">
+      <div className="min-h-page w-[100%] bg-studio-light bg-cover px-4 md:px-8 lg:px-14 dark:bg-studio-dark">
         <div className="mx-auto  max-w-[1100px] py-10">
           <div className="flex flex-col gap-10 lg:flex-row">
             <div

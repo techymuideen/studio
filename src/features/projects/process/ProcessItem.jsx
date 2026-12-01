@@ -26,7 +26,7 @@ const ProcessItem = ({
   };
 
   return (
-    <div data-aos="fade-up" className="flex items-start gap-10 text-[#fff]">
+    <div className="flex items-start gap-10 text-[#fff]">
       <div className={`rounded-full bg-[${color}] p-3`}>
         <Svg name={icon} />
       </div>

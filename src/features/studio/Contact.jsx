@@ -3,6 +3,7 @@ import ThemeContext from "../../../store/theme-context";
 import ModalB from "./ModalB";
 import Svg from "../../ui/Svg";
 import Popup from "../../ui/Popup";
+import { bookingLink, emailLink, phoneLink } from "../../data/contact";
 
 const Contact = () => {
   const ctx = useContext(ThemeContext);
@@ -61,12 +62,19 @@ const Contact = () => {
   ];
 
   const icons = [
-    { name: "phone", color: "#FFB300", text: "Call me" },
-    { name: "email", color: "#2196F3", text: "Send me an Email" },
+    { name: "phone", color: "#FFB300", text: "Call me", href: phoneLink },
+    {
+      name: "email",
+      color: "#2196F3",
+      text: "Send me an Email",
+      href: emailLink,
+    },
     {
       name: "insert_invitation",
       color: "#9C27B0",
       text: "Book a meeting with me",
+      href: bookingLink,
+      newTab: true,
     },
     {
       name: "question",
@@ -101,16 +109,49 @@ const Contact = () => {
           />
         </div>
         <div className="mt-5 flex items-center gap-4">
-          {icons.map((icon, id) => {
-            return (
-              <Popup text={icon.text} key={id}>
-                <div
-                  key={id}
+          {icons.map((icon) => {
+            const look =
+              "smallbox flex items-center rounded-full bg-[#25252510] p-[8px] shadow-smallbutton transition-shadow duration-200";
+            const inner = <Svg name={icon.name} color={icon.color} />;
+            let control;
+            if (icon.name === "question") {
+              // Only the ? opens the "what's up with me lately" modal.
+              control = (
+                <button
+                  type="button"
+                  aria-label={icon.text}
                   onClick={showModalAHandler}
-                  className="smallbox flex cursor-pointer items-center rounded-full bg-[#25252510] p-[8px] shadow-smallbutton transition-shadow duration-200 hover:shadow-hoversmallbutton"
+                  className={`${look} cursor-pointer hover:shadow-hoversmallbutton`}
                 >
-                  <Svg name={icon.name} color={icon.color} />
-                </div>
+                  {inner}
+                </button>
+              );
+            } else if (icon.href) {
+              control = (
+                <a
+                  href={icon.href}
+                  aria-label={icon.text}
+                  {...(icon.newTab
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                  className={`${look} hover:shadow-hoversmallbutton`}
+                >
+                  {inner}
+                </a>
+              );
+            } else {
+              control = (
+                <span
+                  aria-label={`${icon.text} (not set up yet)`}
+                  className={`${look} opacity-40`}
+                >
+                  {inner}
+                </span>
+              );
+            }
+            return (
+              <Popup text={icon.text} key={icon.name}>
+                {control}
               </Popup>
             );
           })}

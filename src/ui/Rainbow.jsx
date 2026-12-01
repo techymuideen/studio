@@ -6,7 +6,7 @@ const Rainbow = (props) => {
       <div className="h-[100%] flex-1 bg-[#FFB300]"></div>
       <div className="h-[100%] flex-1 bg-[#4CAF50]"></div>
       <div className="h-[100%] flex-1 bg-[#2196F3]"></div>
-      <div className="h-[100%] flex-1 bg-pink"></div>
+      <div className="h-[100%] flex-1 bg-[#E91E63]"></div>
       <div className="h-[100%] flex-1 bg-[#9C27B0]"></div>
     </div>
   );

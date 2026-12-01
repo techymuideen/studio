@@ -11,7 +11,7 @@ const StudioCard = () => {
   const cards = [
     {
       title: "Blog",
-      text: "Browse my blog or submit your own article you like upload.",
+      text: "Browse my blog: notes on what I'm building and learning.",
       img: WebPiece,
       name: "extension",
       color: "#FFB300",

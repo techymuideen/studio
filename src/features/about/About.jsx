@@ -45,7 +45,7 @@ const About = () => {
   };
 
   return (
-    <div className="h-[100vh] w-[100%] bg-about-light bg-cover px-6 pt-5 lg:px-14 dark:bg-about-dark">
+    <div className="h-page flex w-[100%] items-center bg-about-light bg-cover px-6 lg:px-14 dark:bg-about-dark">
       <div
         data-aos="zoom-out-down"
         data-aos-duration="150"
@@ -88,7 +88,7 @@ const About = () => {
                 onClick={showModalAHandler}
                 className=" cursor-pointer rounded-full p-3 transition hover:bg-[#fff4]"
               >
-                <Svg name="error_outline" size="28" color="#E91E63" />
+                <Svg name="error_outline" size="28" className="text-pink" />
               </div>
             </Popup>
             {showModal && <AboutModal onClose={hideModalAHander} />}

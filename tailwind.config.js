@@ -33,7 +33,7 @@ export default {
         "round-deneum-dark":
           "inset 3px 5px 5px #000000, inset -3px -5px 5px #252525",
         activedenum:
-          "inset 5px 5px 5px #F3CEDB, inset -5px -5px 5px #F3CEDB !important",
+          "inset 5px 5px 5px rgb(var(--accent-light)), inset -5px -5px 5px rgb(var(--accent-light)) !important",
         "neum-dark-2": "3px 3px 3px #000000, -1px -1px 1px #fff",
         "neum-dark-3": "5px 5px 5px #000000, -1px -1px 1px #fff",
         header: "0px 3px 5px rgba(0,0,0,.4)",
@@ -51,9 +51,9 @@ export default {
         ash: "#F5F5F5",
         darkash: "#dadada",
         bgash: "#AEB1A6",
-        pink: "#E91E63",
-        lightpink: "#F3CEDB",
-        "lightpink-dark": "#3A1522",
+        pink: "rgb(var(--accent) / <alpha-value>)",
+        lightpink: "rgb(var(--accent-light) / <alpha-value>)",
+        "lightpink-dark": "rgb(var(--accent-dark) / <alpha-value>)",
         black: "#121212",
         white: "#efefef",
         "neum-bg-dark": "#262626",

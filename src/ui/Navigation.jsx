@@ -18,7 +18,7 @@ const Navigation = ({ ctx }) => {
   };
 
   return (
-    <nav className="">
+    <nav className="pt-5">
       <ul className="flex flex-col text-base font-medium uppercase text-gray-800 dark:text-white">
         {navData.map((nav) => {
           return (
