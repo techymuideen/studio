@@ -180,9 +180,9 @@ const ProjectsFilter = ({ onSelect }) => {
             onChange={filterHandler}
             type="checkbox"
             className="checkbox"
-            id="nextjs"
+            id="next-dot-js"
           />
-          <label className="cursor-pointer" htmlFor="nextjs">
+          <label className="cursor-pointer" htmlFor="next-dot-js">
             Next JS
           </label>
         </div>

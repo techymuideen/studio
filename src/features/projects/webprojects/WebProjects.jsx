@@ -2,20 +2,59 @@ import { useState, useCallback } from "react";
 
 import Rainbow from "../../../ui/Rainbow";
 import ProjectItem from "./ProjectItem";
-import cissa from "../../../assets/Cissa.png";
+import parcelflowShop from "../../../assets/parcelflow-shop.jpg";
+import odavis from "../../../assets/odavis.jpg";
+import ijinle from "../../../assets/ijinle.jpg";
 import advicerr from "../../../assets/advicerr.png";
-import DevLeague from "../../../assets/DevLeague.png";
-import shortly from "../../../assets/Shortly.png";
 import studio from "../../../assets/Studio.png";
 import kasua from "../../../assets/kasua.png";
-import ireporter from "../../../assets/ireporter.png";
-import zee from "../../../assets/newnew.png";
 import skybudget from "../../../assets/skybudget.png";
 import fontassess from "../../../assets/font-assessment.png";
-import progressive from "../../../assets/progressive.png";
 import ProjectsFilter from "./ProjectsFilter";
 
 const webprojects = [
+  {
+    title: "Parcelflow Shop",
+    description:
+      "The official store for Parcelflow-approved tools, supplies and services",
+    status: "completed",
+    live: "https://shop.parcelflow.io/",
+    stack: [
+      { name: "next-dot-js" },
+      { name: "react" },
+      { name: "tailwindcss" },
+    ],
+    img: parcelflowShop,
+    disable: true,
+  },
+  {
+    title: "Odavis",
+    description:
+      "Student project management with a real-time Kanban board, contribution tracking and peer evaluation",
+    status: "completed",
+    live: "https://odavis.vercel.app/",
+    stack: [
+      { name: "next-dot-js" },
+      { name: "react" },
+      { name: "tailwindcss" },
+    ],
+    img: odavis,
+    disable: true,
+  },
+  {
+    title: "Ìjìnlẹ̀",
+    description:
+      "A free, gamified app for Yoruba speakers to go deeper: proverbs, idioms, tone and grammar",
+    status: "completed",
+    live: "https://ijinle.app/",
+    stack: [
+      { name: "next-dot-js" },
+      { name: "react" },
+      { name: "tailwindcss" },
+    ],
+    img: ijinle,
+    disable: true,
+  },
   {
     title: "Sky Budget",
     description: "A web application for Sky Budget Logistics company",
@@ -41,22 +80,6 @@ const webprojects = [
     ],
   },
   {
-    title: "iReporter",
-    description: "A fullstack application that allow users to make reports",
-    status: "completed",
-    img: ireporter,
-    github: "https://github.com/techymuideen/iReporter",
-    live: "https://ireporterr.vercel.app/",
-    stack: [
-      { name: "react" },
-      { name: "tailwindcss" },
-      { name: "node-dot-js" },
-      { name: "expressjs" },
-      { name: "mongodb" },
-    ],
-  },
-
-  {
     title: "Font Assessment",
     description: "A simple web application for sixth alliance frontend role",
     status: "completed",
@@ -65,59 +88,6 @@ const webprojects = [
     live: "https://font-assesment.vercel.app/",
     stack: [{ name: "react" }, { name: "tailwindcss" }, { name: "typescript" }],
   },
-
-  {
-    title: "Zee-Express",
-    description: "A simple website for Zee Express Logistics",
-    status: "completed",
-    live: "https://zee-exp.netlify.app/",
-    stack: [{ name: "javascript" }, { name: "react" }, { name: "tailwindcss" }],
-    img: zee,
-    disable: true,
-  },
-
-  {
-    title: "DevLeague",
-    description: "A simple website for the DevLeague Community",
-    status: "completed",
-    img: DevLeague,
-    github: "https://github.com/techymuideen/dev-league-m",
-    stack: [
-      { name: "html5" },
-      { name: "css3" },
-      { name: "javascript" },
-      { name: "react" },
-      { name: "tailwindcss" },
-    ],
-    isNotLive: true,
-  },
-  {
-    title: "Anon Chat",
-    description: "A simple anonymous chat application.",
-    status: "uncompleted",
-    img: cissa,
-    stack: [
-      { name: "html5" },
-      { name: "css3" },
-      { name: "javascript" },
-      { name: "react" },
-      { name: "tailwindcss" },
-      { name: "node-dot-js" },
-    ],
-    disable: true,
-    isNotLive: true,
-  },
-
-  {
-    title: "Progressive Dashboard",
-    description: "A dashboard development task for frontend role",
-    status: "completed",
-    img: progressive,
-    github: "https://github.com/techymuideen/progressive-dashboard",
-    live: "https://progressive-dashboard.vercel.app",
-    stack: [{ name: "react" }, { name: "tailwindcss" }, { name: "typescript" }],
-  },
-
   {
     title: "Pop Studio",
     description: "My current portfolio site!😍😎",
@@ -133,7 +103,6 @@ const webprojects = [
     ],
     disable: true,
   },
-
   {
     title: "Advicerr",
     description: "A simple app that generate random advice.",
@@ -141,21 +110,6 @@ const webprojects = [
     img: advicerr,
     github: "https://github.com/techymuideen/AdviceGenerator",
     live: "https://advicerr.netlify.app/",
-    stack: [
-      { name: "html5" },
-      { name: "css3" },
-      { name: "javascript" },
-      { name: "sass" },
-    ],
-  },
-
-  {
-    title: "Shortly",
-    description: "A simple URL Shortner",
-    status: "completed",
-    img: shortly,
-    github: "https://github.com/techymuideen/Shortly",
-    live: "https://linkshorter.netlify.app/",
     stack: [
       { name: "html5" },
       { name: "css3" },
