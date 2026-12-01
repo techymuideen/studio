@@ -61,17 +61,33 @@ const BLOCKED = new Set([2, 5, 100, 101, 150]);
  * the DOM). Pass the current video ID (or null). Returns the player state and
  * controls.
  */
-export function useYouTube(containerRef, videoId, { onEnded } = {}) {
+export function useYouTube(
+  containerRef,
+  videoId,
+  { onEnded, startAt = 0, initialVolume = 80 } = {},
+) {
   const player = useRef(null);
   const ready = useRef(false);
   const wantPlay = useRef(false);
   const ended = useRef(onEnded);
   ended.current = onEnded;
+  // Resume position for a remembered song: used once, the first time a video
+  // is loaded while the caller passes a startAt for it.
+  const startOpt = useRef(startAt);
+  startOpt.current = startAt;
+  const startUsed = useRef(false);
+  const takeStart = () => {
+    const at = Math.floor(startOpt.current);
+    if (startUsed.current || at <= 0) return 0;
+    startUsed.current = true;
+    return at;
+  };
+  const vol = useRef(initialVolume);
   const [state, setState] = useState({
     playing: false,
-    time: 0,
+    time: startAt,
     duration: 0,
-    volume: 80,
+    volume: initialVolume,
     error: null,
   });
 
@@ -83,6 +99,7 @@ export function useYouTube(containerRef, videoId, { onEnded } = {}) {
     const mount = document.createElement("div");
     containerRef.current.append(mount);
 
+    const firstStart = takeStart();
     loadYouTubeApi().then((YT) => {
       if (cancelled) return;
       player.current = new YT.Player(mount, {
@@ -90,11 +107,15 @@ export function useYouTube(containerRef, videoId, { onEnded } = {}) {
         videoId,
         width: "100%",
         height: "100%",
-        playerVars: { playsinline: 1, rel: 0 },
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          ...(firstStart > 0 ? { start: firstStart } : {}),
+        },
         events: {
           onReady: (event) => {
             ready.current = true;
-            event.target.setVolume(80);
+            event.target.setVolume(vol.current);
             setState((s) => ({
               ...s,
               duration: event.target.getDuration() || 0,
@@ -149,22 +170,25 @@ export function useYouTube(containerRef, videoId, { onEnded } = {}) {
   useEffect(() => {
     if (loaded.current === videoId) return;
     loaded.current = videoId;
+    const p = player.current;
+    const live = p && ready.current;
+    // A remembered song arriving after the player exists resumes here.
+    const at = live && videoId ? takeStart() : 0;
     setState((s) => ({
       ...s,
-      time: 0,
+      time: at,
       duration: 0,
       error: null,
       playing: false,
     }));
-    const p = player.current;
-    if (!p || !ready.current) return;
+    if (!live) return;
     if (!videoId) {
       p.pauseVideo();
       wantPlay.current = false;
     } else if (wantPlay.current) {
-      p.loadVideoById(videoId);
+      p.loadVideoById({ videoId, startSeconds: at });
     } else {
-      p.cueVideoById(videoId);
+      p.cueVideoById({ videoId, startSeconds: at });
     }
   }, [videoId]);
 
@@ -201,6 +225,7 @@ export function useYouTube(containerRef, videoId, { onEnded } = {}) {
     setState((s) => ({ ...s, time: seconds }));
   }, []);
   const setVolume = useCallback((volume) => {
+    vol.current = volume;
     if (ready.current) player.current.setVolume(volume);
     setState((s) => ({ ...s, volume }));
   }, []);
