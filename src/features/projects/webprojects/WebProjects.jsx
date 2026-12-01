@@ -36,6 +36,7 @@ const webprojects = [
     stack: [
       { name: "next-dot-js" },
       { name: "react" },
+      { name: "typescript" },
       { name: "tailwindcss" },
       { name: "nestjs" },
       { name: "mongodb" },
@@ -52,6 +53,7 @@ const webprojects = [
     stack: [
       { name: "next-dot-js" },
       { name: "react" },
+      { name: "typescript" },
       { name: "tailwindcss" },
       { name: "nestjs" },
       { name: "mongodb" },
@@ -85,7 +87,7 @@ const webprojects = [
   },
   {
     title: "Font Assessment",
-    description: "A simple web application for sixth alliance frontend role",
+    description: "A technical interview task for a frontend developer role",
     status: "completed",
     img: fontassess,
     github: "https://github.com/techymuideen/Font-assesment",
