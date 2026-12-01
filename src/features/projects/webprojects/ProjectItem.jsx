@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Svg from "../../../ui/Svg";
 import Popup from "../../../ui/Popup";
 import Rainbow from "../../../ui/Rainbow";
+import { skillName } from "../../../data/skills";
 
 /** How long a card takes to slide in or out (matches .scroll-x-* in index.css). */
 const LEAVE_MS = 300;
@@ -40,7 +41,7 @@ const ProjectCard = ({ project, className }) => {
         <div className="mb-2 mt-auto flex gap-4">
           {project.stack.map((stack, id) => {
             return (
-              <Popup key={id} text={stack.name}>
+              <Popup key={id} text={skillName(stack.name)}>
                 <Svg name={stack.name} />
               </Popup>
             );

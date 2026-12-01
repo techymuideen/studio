@@ -29,8 +29,6 @@ const Header = () => {
       link: "https://www.linkedin.com/in/muideenpopoola",
       color: `${ctx.darkTheme ? "#fff" : "#000"}`,
     },
-
-    { name: "telegram", link: "https://t.me/MuideenPopoola" },
   ];
 
   return (

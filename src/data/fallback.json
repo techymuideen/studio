@@ -11,22 +11,20 @@
       "published": true,
       "publishedAt": "2026-11-29T09:00:00.000Z",
       "content": "Hi, and welcome to the blog section of the Studio.\n\nFor a long time this page just said *\"check back later\"*. Not anymore. This is where I'll share notes on the things I build, the problems I run into along the way, and the occasional opinion piece (old debater habits die hard).\n\n## What to expect\n\n- **Build logs**: how a project came together, including the parts that didn't work the first time.\n- **Lessons learned**: short write-ups on React, Node, NestJS, databases and whatever else I'm digging into.\n- **Off-topic writing**: because I'm a part-time writer too.\n\nThanks for stopping by. If something here helps you, reach out on any of the socials in the header."
-    },
-    {
-      "title": "How the Studio's backend works",
-      "slug": "how-the-studios-backend-works",
-      "excerpt": "The Blog, Library and Music pages now load from a NestJS + MongoDB API. Here's the shape of it.",
-      "tags": [
-        "nestjs",
-        "mongodb",
-        "build-log"
-      ],
-      "published": true,
-      "publishedAt": "2026-11-29T10:00:00.000Z",
-      "content": "The Blog, Library and Music pages on this site are no longer hard-coded. They read from a small API I built with **NestJS** and **MongoDB**.\n\n## The pieces\n\n| Resource | Endpoint | What it holds |\n| --- | --- | --- |\n| Posts | `/api/posts` | The articles you're reading now, written in Markdown |\n| Books | `/api/books` | My reading list, grouped into shelves |\n| Tracks | `/api/tracks` | Music I code to, grouped by mood |\n\nEach resource is its own Nest module with a Mongoose schema, a service and a controller. Reads are public; anything that writes needs an admin key in the `x-api-key` header.\n\n## Why NestJS?\n\nModules, dependency injection and decorators keep each feature in its own box, so adding a new section later is mostly copy, rename and adjust.\n\n## What happens when the API is down?\n\nThe frontend ships with a copy of the starter content, so the pages still render if the server can't be reached."
     }
   ],
   "books": [
+    {
+      "title": "Never Split the Difference",
+      "author": "Chris Voss & Tahl Raz",
+      "isbn": "9780062407801",
+      "shelf": "reading",
+      "note": "Negotiating as if your life depended on it: lessons from a former FBI hostage negotiator.",
+      "tags": [
+        "negotiation",
+        "communication"
+      ]
+    },
     {
       "title": "Clean Code",
       "author": "Robert C. Martin",
@@ -42,7 +40,7 @@
       "title": "The Pragmatic Programmer",
       "author": "David Thomas & Andrew Hunt",
       "isbn": "9780135957059",
-      "shelf": "reading",
+      "shelf": "read",
       "note": "A book to revisit every couple of years.",
       "tags": [
         "craft",

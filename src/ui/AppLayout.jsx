@@ -6,16 +6,15 @@ import ThemeContext from "../../store/theme-context";
 import AccentPicker from "./theme/AccentPicker";
 import { MusicProvider, PageBottom } from "../features/music/MusicPlayer";
 import { applyAccent, saveAccent, savedAccent } from "./theme/accents";
+import { load, save } from "../utils/storage";
 
 const THEME_KEY = "studio-theme";
 
 const AppLayout = () => {
   // First-time visitors get the dark theme; after that, their own choice.
-  const [dark, setDark] = useState(
-    () => localStorage.getItem(THEME_KEY) !== "light",
-  );
+  const [dark, setDark] = useState(() => load(THEME_KEY, "dark") !== "light");
   useEffect(() => {
-    localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    save(THEME_KEY, dark ? "dark" : "light");
   }, [dark]);
   const [accent, setAccent] = useState(savedAccent);
   const [paletteOpen, setPaletteOpen] = useState(false);

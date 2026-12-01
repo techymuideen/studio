@@ -11,6 +11,7 @@ import ThemeContext from "../../../store/theme-context";
 import Footer from "../../ui/Footer";
 import { useApi } from "../../api/useApi";
 import usePublishHeight from "../../ui/usePublishHeight";
+import { load, save } from "../../utils/storage";
 import { useYouTube, youtubeId } from "./useYouTube";
 
 /*
@@ -56,13 +57,31 @@ export const listenLink = (track) => {
 
 export { siteName };
 
+/** What the music player remembers between visits (in localStorage). */
+const MUSIC_KEY = "studio-music";
+/** A track's lasting identity (ids can change if the list is reordered). */
+const trackKey = (track) => track?.youtubeUrl || track?.title || null;
+
 export function MusicProvider({ children }) {
   const { data, loading, offline } = useApi("/tracks");
   const tracks = useMemo(() => data ?? [], [data]);
-  const [mood, setMood] = useState("");
-  const [selectedId, setSelectedId] = useState(null);
+  const [saved] = useState(() => load(MUSIC_KEY, {}));
+  const findSaved = (list) =>
+    list.find((track) => trackKey(track) === saved.track)?._id ?? null;
+  const [mood, setMood] = useState(saved.mood ?? "");
+  // With the bundled content the tracks are here on the first render, so the
+  // remembered song is picked straight away; from the API, once it answers.
+  const [selectedId, setSelectedId] = useState(() => findSaved(tracks));
+  const [restored, setRestored] = useState(() => tracks.length > 0);
   const [anchor, setAnchor] = useState(null);
-  const [barOpen, setBarOpen] = useState(true);
+  const [barOpen, setBarOpen] = useState(saved.barOpen ?? true);
+
+  useEffect(() => {
+    if (restored || !tracks.length) return;
+    setSelectedId(findSaved(tracks));
+    setRestored(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tracks, restored]);
 
   const shown = mood ? tracks.filter((track) => track.mood === mood) : tracks;
   const selected =
@@ -75,7 +94,31 @@ export function MusicProvider({ children }) {
 
   const videoId = youtubeId(selected?.youtubeUrl);
   const host = useRef(null);
-  const player = useYouTube(host, videoId, { onEnded: () => step(1) });
+  const savedTrack = tracks.find((track) => trackKey(track) === saved.track);
+  const player = useYouTube(host, videoId, {
+    onEnded: () => step(1),
+    // Resume where the visitor stopped (the song waits for them to press play).
+    startAt:
+      savedTrack && youtubeId(savedTrack.youtubeUrl) === videoId
+        ? saved.time ?? 0
+        : 0,
+    initialVolume: saved.volume ?? 80,
+  });
+
+  // Remember the song, the spot in it (to the second), volume, mood, and bar.
+  const key = trackKey(selected);
+  const second = Math.floor(player.time);
+  useEffect(() => {
+    // Don't save over the remembered song before it has been restored.
+    if (!key || !restored) return;
+    save(MUSIC_KEY, {
+      track: key,
+      time: second,
+      volume: player.volume,
+      mood,
+      barOpen,
+    });
+  }, [key, second, player.volume, mood, barOpen, restored]);
   const playable = Boolean(videoId) && !player.error;
 
   /** Make a track current and start it. */

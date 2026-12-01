@@ -6,30 +6,7 @@ import profile from "../../assets/pop.png";
 import Popup from "../../ui/Popup";
 import AboutModal from "./AboutModal";
 import { Link } from "react-router-dom";
-
-const skills = [
-  { name: "html5", icon: "HTML5" },
-  { name: "css3", icon: "CSS3" },
-  { name: "javascript", icon: "Javascript" },
-  { name: "typescript", icon: "Typescript" },
-
-  { name: "sass", icon: "Sass" },
-  { name: "tailwindcss", icon: "Tailwind" },
-  { name: "bootstrap", icon: "Bootstrap" },
-
-  { name: "react", icon: "React" },
-  { name: "next-dot-js", icon: "Nextjs" },
-
-  { name: "node-dot-js", icon: "Nodejs" },
-  { name: "expressjs", icon: "ExpressJs" },
-  { name: "nestjs", icon: "NestJs" },
-
-  { name: "mysql", icon: "MySQL" },
-  { name: "mongodb", icon: "MongoDB" },
-
-  { name: "firebase", icon: "Firebase" },
-  { name: "wordpress", icon: "Wordpress" },
-];
+import skills from "../../data/skills";
 
 const About = () => {
   const ctx = useContext(ThemeContext);
